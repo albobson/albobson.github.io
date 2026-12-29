@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import publications from '../../data/publications.json';
+import site from '../../data/site.json';
+import { url } from '../../utils/url';
+
+// Sort newest first.
+const pubs = [...publications].sort((a, b) => b.year - a.year);
+---
+
+<BaseLayout
+  title="Publications"
+  description="Publications and preprints in virus evolution and evolutionary theory."
+>
+  <h1>Publications</h1>
+  <p class="muted">
+    See also my <a href={site.scholar} target="_blank" rel="noopener">Google Scholar</a>
+    profile for the most current list.
+  </p>
+
+  <ol class="pub-list">
+    {
+      pubs.map((p) => (
+        <li>
+          <span class="ptitle">
+            <a href={url(`/publications/${p.slug}/`)}>{p.title}</a>
+          </span>
+          <br />
+          <span class="meta muted">
+            {p.authors}. <em>{p.venue}</em>, {p.year}.
+            {p.type === 'preprint' && <span class="badge"> [preprint]</span>}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+</BaseLayout>
+
+<style>
+  .pub-list {
+    padding-left: 1.4em;
+  }
+  .pub-list li {
+    margin-bottom: 1.1rem;
+  }
+  .ptitle {
+    font-weight: bold;
+  }
+  .meta {
+    font-size: 0.9rem;
+  }
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+</style>

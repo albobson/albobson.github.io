@@ -1,0 +1,216 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+import research from '../data/research.json';
+import publications from '../data/publications.json';
+import cv from '../data/cv.json';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import RichText from '../components/RichText.astro';
+import profile from '../assets/profile.jpg';
+import { pubLink, isExternal } from '../utils/pubLink';
+import { url } from '../utils/url';
+
+// The Resources page is hidden until real materials are uploaded. To turn it
+// back on: set this to true and rename src/pages/_resources.astro to
+// resources.astro (Astro skips pages whose names start with "_").
+const SHOW_RESOURCES = false;
+
+// Rendered photo width (px); height follows the source aspect ratio.
+const PHOTO_W = 200;
+
+// All publications, in the curated order of publications.json.
+const pubs = publications;
+// Top three honors (curated order in cv.json).
+const recentAwards = cv.awards.slice(0, 3);
+
+// JSON-LD Person structured data for the homepage.
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  description: site.description,
+  email: `mailto:${site.email}`,
+  affiliation: { '@type': 'Organization', name: site.affiliation },
+  knowsAbout: ['Virus evolution', 'Evolutionary theory', 'Population genetics'],
+  sameAs: site.links.map((l) => l.href),
+};
+---
+
+<BaseLayout structuredData={personLd}>
+  <section class="profile">
+    <Image
+      src={profile}
+      alt={`Photo of ${site.name}`}
+      width={PHOTO_W}
+      height={Math.round((PHOTO_W * profile.height) / profile.width)}
+      densities={[1, 2]}
+      loading="eager"
+      class="photo"
+    />
+    <div class="profile-text">
+      <h1>{site.name}</h1>
+      <div class="contact-row">
+        <p class="contact">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <span aria-hidden="true"> &middot; </span>
+          <a href={url(site.cvPdf)}>CV (PDF)</a>
+        </p>
+        <ThemeToggle />
+      </div>
+      <p class="lead">{research.intro}</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Research</h2>
+    <div class="blurb">
+      {
+        research.blurb.map((para) => (
+          <p>
+            <RichText text={para} />
+          </p>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Recent publications</h2>
+    <p>
+      For a complete and up-to-date list, see my{' '}
+      <a href={site.scholar} target="_blank" rel="noopener">Google Scholar profile</a>.
+    </p>
+    <ol class="pub-list">
+      {
+        pubs.map((p) => {
+          const href = pubLink(p);
+          return (
+            <li>
+              <a
+                href={href}
+                class="ptitle"
+                {...(isExternal(href) ? { target: '_blank', rel: 'noopener' } : {})}
+              >
+                {p.title}
+              </a>
+              <br />
+              <span class="meta muted">
+                {p.authors}. <em>{p.venue}</em>, {p.year}.
+              </span>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+
+  <section class="block">
+    <h2>Recent awards</h2>
+    <ul class="plain awards">
+      {
+        recentAwards.map((a) => (
+          <li>
+            <span class="date muted">{a.date}</span> &mdash; <strong>{a.title}</strong>
+            <br />
+            <span class="muted small">{a.org}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {SHOW_RESOURCES && (
+  <section class="block">
+    <h2>Resources</h2>
+    <p>
+      Copies of my applications and materials for fellowships, grad
+      school. Hopefully they're helpful!{' '}
+      <a href={url('/resources/')}>See resources &raquo;</a>
+    </p>
+  </section>
+  )}
+</BaseLayout>
+
+<style>
+  /* Photo on the left; the name block stretches to the photo's height and
+     the intro sentence is pushed to the bottom so it ends level with it. */
+  .profile {
+    display: flex;
+    align-items: stretch;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .photo {
+    flex: none;
+    align-self: flex-start;
+    width: 200px;
+    height: auto;
+  }
+  .profile-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .profile-text h1 {
+    margin: 0 0 0.4rem;
+  }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .contact {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+  }
+  .lead {
+    font-size: 1.1rem;
+    margin: auto 0 0;
+    padding-top: 1rem;
+  }
+  .block {
+    margin-top: 2rem;
+  }
+  /* Slightly tighter than the default paragraph gap. */
+  .blurb p {
+    margin-bottom: 0.7em;
+  }
+  ul.plain {
+    list-style: none;
+    padding-left: 0;
+  }
+  .pub-list li {
+    margin-bottom: 0.9rem;
+  }
+  .ptitle {
+    font-weight: bold;
+  }
+  .meta {
+    font-size: 0.9rem;
+  }
+  .small {
+    font-size: 0.85rem;
+  }
+  .awards .date {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+  .awards li {
+    margin-bottom: 0.6rem;
+  }
+
+  @media (max-width: 560px) {
+    .profile {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .photo {
+      width: 150px;
+    }
+  }
+</style>

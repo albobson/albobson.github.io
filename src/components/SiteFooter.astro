@@ -1,0 +1,53 @@
+---
+import site from '../data/site.json';
+
+// Build year is stamped at build time.
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <hr />
+  <div class="container footer-inner">
+    <p class="links">
+      {
+        site.links.map((l, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true"> &middot; </span>}
+            <a href={l.href} target="_blank" rel="noopener">{l.label}</a>
+          </>
+        ))
+      }
+    </p>
+    <p class="muted copyright">
+      &copy; {year} {site.name}. Built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>.
+      <br />
+      <span class="best-viewed">Best viewed with any browser.</span>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 3rem;
+    font-size: 0.85rem;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+  .links {
+    font-family: var(--font-mono);
+    margin: 0;
+  }
+  .copyright {
+    margin: 0;
+    text-align: right;
+  }
+  .best-viewed {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+</style>

@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Graduate school applications",
+    "items": [
+      {
+        "title": "Statement of purpose",
+        "description": "PLACEHOLDER — The research statement I submitted to PhD programs.",
+        "href": ""
+      },
+      {
+        "title": "Personal statement",
+        "description": "PLACEHOLDER — The personal / diversity statement from the same cycle.",
+        "href": ""
+      }
+    ]
+  },
+  {
+    "title": "Fellowships",
+    "items": [
+      {
+        "title": "NIH T32 training fellowship application",
+        "description": "PLACEHOLDER — My application to the UW Cell and Molecular Biology T32 program.",
+        "href": ""
+      }
+    ]
+  },
+  {
+    "title": "Contacting potential PhD advisors",
+    "items": [
+      {
+        "title": "Example interest emails",
+        "description": "PLACEHOLDER — Emails I sent to potential advisors before applying, and what I learned from the replies.",
+        "href": ""
+      }
+    ]
+  }
+]

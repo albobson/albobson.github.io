@@ -1,0 +1,34 @@
+{
+  "awards": [
+    {
+      "title": "Gilbert S. Omenn Prize — Honorable Mention",
+      "org": "International Society for Evolution, Medicine & Public Health",
+      "date": "2026",
+      "detail": "Honorable mention for the best article published in the previous calendar year on a topic related to evolution in the context of medicine and public health (for Robertson et al. 2025, Nat. Ecol. Evol.)."
+    },
+    {
+      "title": "T32 NIH Cell and Molecular Biology Training Fellowship (T32 GM136534)",
+      "org": "University of Washington — National Institutes of Health (NIH)",
+      "date": "2023",
+      "detail": "A competitive fellowship focused on cross-disciplinary research to further the understanding of cell and molecular biological processes."
+    },
+    {
+      "title": "Horstmann Scholarship",
+      "org": "Yale School of Public Health",
+      "date": "2020",
+      "detail": "Merit-based scholarship awarded to students in high financial need."
+    },
+    {
+      "title": "Departmental Citation for Outstanding Service and Citizenship",
+      "org": "Global Disease Biology Department, University of California, Davis",
+      "date": "2018",
+      "detail": "Awarded to a graduating student for exemplary community service, leadership, and behavior."
+    },
+    {
+      "title": "Mary Rodgers Memorial Scholarship",
+      "org": "University of California, Davis",
+      "date": "2016",
+      "detail": "Awarded to first-generation college students in high academic standing with financial need."
+    }
+  ]
+}

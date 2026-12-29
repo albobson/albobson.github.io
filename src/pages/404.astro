@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../utils/url';
+---
+
+<BaseLayout title="404 — Not Found" description="Page not found.">
+  <h1>404 &mdash; Page Not Found</h1>
+  <p class="mono">ERROR: requested resource could not be located on this server.</p>
+  <p>
+    The page you're looking for has mutated, gone extinct, or never existed.
+    Try heading <a href={url('/')}>back to the homepage</a>.
+  </p>
+  <pre class="ascii muted">{`
+     \\   /
+      .-.
+ --  (   ) --
+      \`-'
+     /   \\   ...this page is under construction...
+`}</pre>
+</BaseLayout>
+
+<style>
+  .mono {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+  }
+  .ascii {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.3;
+  }
+</style>

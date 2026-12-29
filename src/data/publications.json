@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "robertson-2025-poliovirus-eco-evo",
+    "title": "Intracellular interactions shape antiviral resistance outcomes in poliovirus via eco-evolutionary feedback",
+    "authors": "Robertson A.J., Kerr B. & Feder A.F.",
+    "venue": "Nature Ecology & Evolution",
+    "year": 2025,
+    "type": "article",
+    "doi": "10.1038/s41559-025-02926-x",
+    "url": "",
+    "abstract": ""
+  },
+  {
+    "slug": "gupta-2026-phage-bacteroides",
+    "title": "Dynamics of phage–host interactions in Bacteroides fragilis resolved by single-cell transcriptomics",
+    "authors": "Gupta A., et al.",
+    "venue": "Nature Communications",
+    "year": 2026,
+    "type": "article",
+    "doi": "10.1038/s41467-026-70381-8",
+    "url": "",
+    "abstract": ""
+  },
+  {
+    "slug": "gandhi-2022-remdesivir-resistance",
+    "title": "De novo emergence of a remdesivir resistance mutation during treatment of persistent SARS-CoV-2 infection in an immunocompromised patient: a case report",
+    "authors": "Gandhi S., Klein J., Robertson A.J., Peña-Hernández M.A., et al.",
+    "venue": "Nature Communications 13, 1547",
+    "year": 2022,
+    "type": "article",
+    "doi": "10.1038/s41467-022-29104-y",
+    "url": "",
+    "abstract": ""
+  },
+  {
+    "slug": "lind-2022-vaccination-omicron",
+    "title": "Association between primary or booster COVID-19 mRNA vaccination and Omicron lineage BA.1 SARS-CoV-2 infection in people with a prior SARS-CoV-2 infection: A test-negative case–control analysis",
+    "authors": "Lind M.L., Robertson A.J., Silva J., Warner F., Coppi A.C., Price N., et al.",
+    "venue": "PLOS Medicine 19(12): e1004136",
+    "year": 2022,
+    "type": "article",
+    "doi": "10.1371/journal.pmed.1004136",
+    "url": "",
+    "abstract": ""
+  },
+  {
+    "slug": "lind-2022-antigen-testing",
+    "title": "Testing frequency matters: an evaluation of the diagnostic performance of a SARS-CoV-2 rapid antigen test in United States correctional facilities",
+    "authors": "Lind M.L., Schultes O.L., Robertson A.J., Houde A.J., Cummings D.A.T., Ko A.I., Kennedy B.S., Richeson R.P.",
+    "venue": "Clinical Infectious Diseases",
+    "year": 2022,
+    "type": "article",
+    "doi": "10.1093/cid/ciac450",
+    "url": "",
+    "abstract": ""
+  },
+  {
+    "slug": "lucas-2021-neutralizing-antibodies",
+    "title": "Delayed production of neutralizing antibodies correlates with fatal COVID-19",
+    "authors": "Lucas C., Klein J., Sundaram M.E., et al. (Yale IMPACT team)",
+    "venue": "Nature Medicine 27, 1178–1186",
+    "year": 2021,
+    "type": "article",
+    "doi": "10.1038/s41591-021-01355-0",
+    "url": "",
+    "abstract": ""
+  }
+]

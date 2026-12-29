@@ -1,0 +1,27 @@
+{
+  "name": "Alexander Robertson",
+  "role": "PhD Candidate",
+  "affiliation": "Cell & Molecular Biology, University of Washington",
+  "email": "alexrob@uw.edu",
+  "cvPdf": "/robertson-cv.pdf",
+  "scholar": "https://scholar.google.com/citations?user=nkIX9OoAAAAJ",
+  "description": "Personal website of Alexander Robertson, a PhD candidate at the University of Washington studying virus evolution, sociovirology, and evolutionary theory.",
+  "links": [
+    {
+      "label": "Google Scholar",
+      "href": "https://scholar.google.com/citations?user=nkIX9OoAAAAJ"
+    },
+    {
+      "label": "ORCID",
+      "href": "https://orcid.org/0000-0003-4607-4470"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/albobson"
+    },
+    {
+      "label": "Bluesky",
+      "href": "https://bsky.app/profile/alexrob.bsky.social"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "intro": "Hello! I'm Alex, a scientist studying virus evolution, with a particular interest in virus-virus interactions. I'm currently a PhD candidate at the University of Washington, Seattle, planning to graduate in 2027.",
+  "blurb": [
+    "Viruses mutate during an infection, leading to a diverse population inside of a single host. When multiple virus variants infect the same cell at the same time, they can interact with each other by sharing their proteins. I study how these interactions affect virus evolution by pairing mathematical models with experimental data and developing new evolutionary theory.",
+    "When we consider that viruses interact, new avenues open for the development of novel treatments. For example, if a susceptible virus is “dominant” to a resistant virus, we might be able to treat a viral population without selecting for resistance (see my [recent paper](https://doi.org/10.1038/s41559-025-02926-x)).",
+    "Considering viral interaction can also help us understand how viruses adapt to infect new organs in our body. For example, two measles viruses may be able to infect the brain together when they cannot alone (manuscript coming soon).",
+    "While my work primarily focuses on viruses, the concepts also apply to our understanding of genetic dominance/recessiveness and social interactions more generally."
+  ]
+}

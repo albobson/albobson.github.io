@@ -1,0 +1,29 @@
+---
+// Minimal top bar for inner pages: a way home plus the theme toggle.
+// The home page has no header; its toggle sits in the profile block.
+import ThemeToggle from './ThemeToggle.astro';
+import { url } from '../utils/url';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href={url('/')} class="home">&laquo; home</a>
+    <ThemeToggle />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    padding-top: 1rem;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .home {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+</style>

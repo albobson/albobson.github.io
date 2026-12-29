@@ -1,0 +1,243 @@
+/*
+ * global.css — Y2K dual-theme design system
+ * ------------------------------------------------------------------
+ * Two themes selected via the `data-theme` attribute on <html>:
+ *   data-theme="light"  -> '00s academic homepage: white bg, black serif
+ *                          text, classic blue underlined links.
+ *                          THIS IS THE DEFAULT.
+ *   data-theme="dark"   -> '90s hacker blog: black starfield bg, green
+ *                          monospace text, glowing links, CRT scanlines.
+ * Everything is driven by CSS custom properties so components stay
+ * theme-agnostic. No build-time CSS framework, no runtime CSS-in-JS.
+ */
+
+/* ---------- Theme tokens ---------- */
+
+/* `:root` holds the light (default) tokens, so the page is light even
+   without JavaScript. The dark selector is written as
+   `html[data-theme='dark']` so it out-specifies `:root` and reliably
+   overrides it — a plain `[data-theme='dark']` ties with `:root` on
+   specificity and loses on source order. */
+:root,
+html[data-theme='light'] {
+  --bg: #ffffff;
+  --bg-panel: #f4f4f0;
+  --bg-image: none;
+  --text: #1a1a1a;
+  --text-muted: #555555;
+  --heading: #000033;
+  --link: #0000ee;
+  --link-visited: #551a8b;
+  --link-hover: #0000aa;
+  --border: #999999;
+  --rule: #000033;
+  --accent: #000080;
+
+  --font-body: Georgia, 'Times New Roman', Times, serif;
+  --font-head: Georgia, 'Times New Roman', Times, serif;
+  --font-mono: 'Courier New', Courier, monospace;
+
+  --link-decoration: underline;
+  --link-glow: none;
+  --scanlines: none;
+  --content-width: 760px;
+}
+
+html[data-theme='dark'] {
+  --bg: #000000;
+  --bg-panel: #021002;
+  /* Tiled starfield generated from layered radial gradients — no image asset. */
+  --bg-image:
+    radial-gradient(1px 1px at 20px 30px, #5f5, transparent),
+    radial-gradient(1px 1px at 90px 70px, #3c3, transparent),
+    radial-gradient(1px 1px at 130px 120px, #afa, transparent),
+    radial-gradient(1px 1px at 160px 40px, #2a2, transparent),
+    radial-gradient(2px 2px at 50px 160px, #4d4, transparent),
+    radial-gradient(1px 1px at 200px 180px, #6f6, transparent);
+  --text: #33ff66;
+  --text-muted: #1f9f3f;
+  --heading: #4dff88;
+  --link: #66ffcc;
+  --link-visited: #44cc99;
+  --link-hover: #ccffee;
+  --border: #1f7f3f;
+  --rule: #2faf4f;
+  --accent: #88ff88;
+
+  --font-body: 'Courier New', Courier, 'Lucida Console', monospace;
+  --font-head: 'Courier New', Courier, 'Lucida Console', monospace;
+  --font-mono: 'Courier New', Courier, monospace;
+
+  --link-decoration: underline;
+  --link-glow: 0 0 4px currentColor;
+  --scanlines: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 20, 0, 0.25) 3px,
+    rgba(0, 20, 0, 0.25) 3px
+  );
+  --content-width: 760px;
+}
+
+/* ---------- Reset-ish base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  background-image: var(--bg-image);
+  background-size: 220px 220px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: transparent;
+  background-image: var(--scanlines);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  text-shadow: var(--link-glow);
+}
+
+/* The CRT glow only applies to the dark (hacker) theme; keep the light
+   (academic) theme's body text crisp. */
+html[data-theme='light'] body {
+  text-shadow: none;
+}
+
+/* ---------- Typography ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-head);
+  color: var(--heading);
+  line-height: 1.25;
+  margin: 1.4em 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+h2 {
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.2em;
+}
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--link);
+  text-decoration: var(--link-decoration);
+  text-shadow: var(--link-glow);
+}
+a:visited {
+  color: var(--link-visited);
+}
+a:hover,
+a:focus {
+  color: var(--link-hover);
+}
+
+ul,
+ol {
+  padding-left: 1.4em;
+}
+li {
+  margin: 0.3em 0;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2em 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+blockquote {
+  margin: 1em 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--rule);
+  color: var(--text-muted);
+}
+
+/* ---------- Layout helpers ---------- */
+
+.container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  padding: 1rem 1.25rem;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* Small "back home" link injected at the bottom of every non-home page. */
+.home-link {
+  margin-top: 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 100;
+  background: var(--bg-panel);
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+}
+
+:focus-visible {
+  outline: 2px dotted var(--accent);
+  outline-offset: 2px;
+}
+
+/* Respect users who prefer reduced motion (blink, marquee, etc.). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

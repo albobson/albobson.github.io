@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import publications from '../../data/publications.json';
+import { url } from '../../utils/url';
+
+// One static page per publication. Add an entry to publications.json and a new
+// page is generated automatically at build time.
+export function getStaticPaths() {
+  return publications.map((pub) => ({
+    params: { slug: pub.slug },
+    props: { pub },
+  }));
+}
+
+const { pub } = Astro.props;
+
+// Fall back to a citation-style description when no abstract is provided yet.
+const metaDescription =
+  pub.abstract || `${pub.title}. ${pub.authors} ${pub.venue}, ${pub.year}.`;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: pub.title,
+  author: pub.authors,
+  datePublished: String(pub.year),
+  publisher: pub.venue,
+  ...(pub.doi ? { identifier: pub.doi } : {}),
+};
+---
+
+<BaseLayout
+  title={pub.title}
+  description={metaDescription}
+  type="article"
+  structuredData={articleLd}
+>
+  <p class="muted"><a href={url('/publications/')}>&laquo; All publications</a></p>
+  <h1>{pub.title}</h1>
+  <p class="meta muted">
+    {pub.authors}. <em>{pub.venue}</em>, {pub.year}.
+    {pub.type === 'preprint' && <span> [preprint]</span>}
+  </p>
+
+  {
+    pub.abstract && (
+      <>
+        <h2>Abstract</h2>
+        <p>{pub.abstract}</p>
+      </>
+    )
+  }
+
+  <p class="links">
+    {pub.doi && (
+      <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener">Read the paper (DOI)</a>
+    )}
+    {pub.url && (
+      <a href={pub.url} target="_blank" rel="noopener">Full text</a>
+    )}
+  </p>
+</BaseLayout>
+
+<style>
+  .meta {
+    font-size: 0.95rem;
+  }
+  .links a {
+    margin-right: 1rem;
+    font-family: var(--font-mono);
+  }
+</style>

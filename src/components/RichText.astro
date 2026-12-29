@@ -1,0 +1,37 @@
+---
+// Renders a plain string from the JSON data, turning [link text](url)
+// into a link. External (http/https) links open in a new tab.
+// Everything else is plain text, so no HTML in the data is ever injected.
+import { url } from '../utils/url';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+
+type Part = { text: string; href?: string };
+const parts: Part[] = [];
+const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+let last = 0;
+for (const m of text.matchAll(re)) {
+  if (m.index > last) parts.push({ text: text.slice(last, m.index) });
+  parts.push({ text: m[1], href: url(m[2]) });
+  last = m.index + m[0].length;
+}
+if (last < text.length) parts.push({ text: text.slice(last) });
+
+const external = (href: string) => /^https?:\/\//.test(href);
+---
+
+{
+  parts.map((p) =>
+    p.href ? (
+      <a href={p.href} {...(external(p.href) ? { target: '_blank', rel: 'noopener' } : {})}>
+        {p.text}
+      </a>
+    ) : (
+      p.text
+    )
+  )
+}
