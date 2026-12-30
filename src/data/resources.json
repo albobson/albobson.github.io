@@ -1,37 +1,56 @@
-[
-  {
-    "title": "Graduate school applications",
-    "items": [
-      {
-        "title": "Statement of purpose",
-        "description": "PLACEHOLDER — The research statement I submitted to PhD programs.",
-        "href": ""
-      },
-      {
-        "title": "Personal statement",
-        "description": "PLACEHOLDER — The personal / diversity statement from the same cycle.",
-        "href": ""
-      }
-    ]
-  },
-  {
-    "title": "Fellowships",
-    "items": [
-      {
-        "title": "NIH T32 training fellowship application",
-        "description": "PLACEHOLDER — My application to the UW Cell and Molecular Biology T32 program.",
-        "href": ""
-      }
-    ]
-  },
-  {
-    "title": "Contacting potential PhD advisors",
-    "items": [
-      {
-        "title": "Example interest emails",
-        "description": "PLACEHOLDER — Emails I sent to potential advisors before applying, and what I learned from the replies.",
-        "href": ""
-      }
-    ]
-  }
-]
+{
+  "groups": [
+    {
+      "title": "PhD program applications",
+      "year": "2021",
+      "programs": [
+        {
+          "name": "Yale University — Ecology & Evolutionary Biology",
+          "status": "interviewed, admitted, declined",
+          "files": [
+            {
+              "label": "Statement of purpose",
+              "href": "/resources/robertson-phd-yale-eeb-statement-of-purpose.pdf"
+            }
+          ]
+        },
+        {
+          "name": "University of Michigan — Microbiology & Immunology",
+          "status": "interviewed, admitted, declined",
+          "files": [
+            {
+              "label": "Academic statement of purpose",
+              "href": "/resources/robertson-phd-umich-mi-statement-of-purpose.pdf"
+            }
+          ]
+        },
+        {
+          "name": "University of Washington — Molecular & Cellular Biology",
+          "status": "interviewed, admitted, accepted",
+          "files": [
+            {
+              "label": "Application questions",
+              "href": "/resources/robertson-phd-uw-mcb-application-questions.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MPH program applications",
+      "year": "2019",
+      "programs": [
+        {
+          "name": "University of Michigan — School of Public Health",
+          "status": "admitted, declined",
+          "files": [
+            {
+              "label": "Statement of purpose",
+              "href": "/resources/robertson-mph-umich-statement-of-purpose.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

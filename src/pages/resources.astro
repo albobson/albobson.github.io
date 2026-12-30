@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import resources from '../data/resources.json';
+import { url } from '../utils/url';
+
+// A file with an empty "href" is not shown; a program or group with no
+// files left is hidden too. Add the path to make it appear.
+const groups = resources.groups
+  .map((g) => ({
+    ...g,
+    programs: g.programs
+      .map((p) => ({ ...p, files: p.files.filter((f) => f.href) }))
+      .filter((p) => p.files.length > 0),
+  }))
+  .filter((g) => g.programs.length > 0);
+---
+
+<BaseLayout
+  title="Resources"
+  description="Copies of grad school application materials, shared in case they're useful to other applicants."
+>
+  <h1>Resources</h1>
+  <p>
+    Inspired by{' '}
+    <a href="https://mikeblazanin.com/resources/" target="_blank" rel="noopener">Mike Blazanin</a>,
+    I'm sharing copies of applications I've written in the past. Hopefully they're
+    useful to current or future applicants as you prepare your own materials.
+  </p>
+  <p>
+    I've left out my personal statements because they discuss family members,
+    but I'm happy to talk about how I approached them. Please feel free to reach
+    out with any questions.
+  </p>
+
+  <h2>Application materials</h2>
+  <ul class="groups">
+    {
+      groups.map((g) => (
+        <li>
+          <strong>
+            {g.title} ({g.year})
+          </strong>
+          <ul class="programs">
+            {g.programs.map((p) => (
+              <li>
+                {p.name}
+                {p.status && <span class="status muted"> &mdash; {p.status}</span>}
+                <ul class="files">
+                  {p.files.map((f) => (
+                    <li>
+                      <a href={url(f.href)} title={`${p.name}: ${f.label} (${g.year})`}>
+                        {f.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
+
+<style>
+  .groups {
+    padding-left: 1.2em;
+  }
+  .groups > li {
+    margin-bottom: 1.25rem;
+  }
+  .programs {
+    margin-top: 0.4rem;
+  }
+  .programs > li {
+    margin-bottom: 0.6rem;
+  }
+  .status {
+    font-style: italic;
+  }
+  .files {
+    list-style: none;
+    padding-left: 1rem;
+    margin: 0.15rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+  .files li {
+    margin: 0.1rem 0;
+  }
+  .files li::before {
+    content: '> ';
+    color: var(--text-muted);
+  }
+</style>

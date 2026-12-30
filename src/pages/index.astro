@@ -11,11 +11,6 @@ import profile from '../assets/profile.jpg';
 import { pubLink, isExternal } from '../utils/pubLink';
 import { url } from '../utils/url';
 
-// The Resources page is hidden until real materials are uploaded. To turn it
-// back on: set this to true and rename src/pages/_resources.astro to
-// resources.astro (Astro skips pages whose names start with "_").
-const SHOW_RESOURCES = false;
-
 // Rendered photo width (px); height follows the source aspect ratio.
 const PHOTO_W = 200;
 
@@ -121,7 +116,6 @@ const personLd = {
     </ul>
   </section>
 
-  {SHOW_RESOURCES && (
   <section class="block">
     <h2>Resources</h2>
     <p>
@@ -130,7 +124,6 @@ const personLd = {
       <a href={url('/resources/')}>See resources &raquo;</a>
     </p>
   </section>
-  )}
 </BaseLayout>
 
 <style>
